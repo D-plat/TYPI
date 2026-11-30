@@ -159,7 +159,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appeara
 .fld input[type=text],.fld input[type=tel]{height:56px;width:100%;padding:0 16px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;font:inherit;font-size:17px;font-weight:600;color:var(--ink)}
 .fld input::placeholder{color:#7A7582}
 .fld input:focus{outline:none;box-shadow:0 0 0 4px var(--yellow)}
-.fld.bad input[type=text]{border-color:var(--err)}
+.fld.bad input[type=text],.fld.bad input[type=tel]{border-color:var(--err)}
 .err{display:none;font-size:13.5px;font-weight:700;color:var(--err)}
 .fld.bad .err{display:block}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink2);cursor:pointer}
@@ -386,24 +386,24 @@ dialog.info::backdrop{background:rgba(22,20,26,.35)}
     <form class="lock-b" id="form" novalidate>
       <ul class="locked">
         <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>8문항 선택, 하나하나의 해석</span></li>
-        <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>에니어그램으로 본 내 성향 힌트</span></li>
+        <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>내 선택으로 본 나의 성향 타입</span></li>
         <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span id="lockType"></span></li>
         <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>내가 매번 비슷한 사람에게 끌리는 이유</span></li>
       </ul>
       <div class="dash" aria-hidden="true"></div>
-      <p>받을 곳만 남겨주세요.<br>카톡이나 문자로 보내드려요.</p>
+      <p>이름이랑 전화번호만 남겨주세요.<br>카톡이나 문자로 보내드려요.</p>
       <div class="fld" id="f-nm">
-        <label for="nm">이름 또는 닉네임</label>
-        <input id="nm" name="nm" type="text" autocomplete="nickname" placeholder="예: 김타이" maxlength="30">
+        <label for="nm">이름</label>
+        <input id="nm" name="nm" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="20">
         <span class="err">이름을 입력해 주세요.</span>
       </div>
       <div class="fld" id="f-ct">
-        <label for="ct">연락처</label>
-        <input id="ct" name="ct" type="text" autocomplete="tel" placeholder="휴대폰 번호 또는 카톡 ID" maxlength="60">
-        <span class="err">리포트 받을 연락처를 입력해 주세요.</span>
+        <label for="ct">전화번호</label>
+        <input id="ct" name="ct" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" maxlength="13">
+        <span class="err">휴대폰 번호를 정확히 입력해 주세요.</span>
       </div>
       <div class="fld" id="f-ag">
-        <label class="agree"><input id="ag" name="ag" type="checkbox"><span>이름·연락처 수집과 이용에 동의해요. 리포트 전달과 관련 안내에만 쓰여요.</span></label>
+        <label class="agree"><input id="ag" name="ag" type="checkbox"><span>이름·전화번호 수집과 이용에 동의해요. 리포트 전달과 관련 안내에만 쓰여요.</span></label>
         <span class="err">리포트를 받으려면 동의가 필요해요.</span>
       </div>
       <p class="form-msg" id="formMsg" role="alert"></p>
@@ -425,7 +425,7 @@ dialog.info::backdrop{background:rgba(22,20,26,.35)}
   <div class="done-c">
     <div class="check"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h1 class="outline">접수 완료!</h1>
-    <p><span id="doneName"></span>님의 ‘<span id="doneType"></span>’<br>상세 리포트를 남겨주신 연락처로<br>보내드릴게요.</p>
+    <p><span id="doneName"></span>님의 ‘<span id="doneType"></span>’<br>상세 리포트를 남겨주신 번호로<br>보내드릴게요.</p>
     <span class="typeno" id="doneNo" style="transform:rotate(-3deg)"></span>
   </div>
   <div class="done-btns">
@@ -447,7 +447,7 @@ dialog.info::backdrop{background:rgba(22,20,26,.35)}
     <details open><summary>어떤 앱이에요?</summary><p>TYPI(타이피)는 내 타입을 알아보는 앱이에요. 이 밸런스 게임은 내가 끌리는 사람이 어떤 타입인지 알려줘요.</p></details>
     <details><summary>소개팅 앱인가요?</summary><p>아니요. 누군가를 연결해주는 서비스가 아니라, 내가 어떤 사람에게 끌리는지 알아보는 게임이에요.</p></details>
     <details><summary>비용이 드나요?</summary><p>게임도, 상세 리포트도 무료예요.</p></details>
-    <details><summary>연락처는 왜 받나요?</summary><p>상세 리포트를 보내드리기 위해서예요. 리포트 전달과 관련 안내 외에는 쓰지 않아요.</p></details>
+    <details><summary>전화번호는 왜 받나요?</summary><p>상세 리포트를 보내드리기 위해서예요. 리포트 전달과 관련 안내 외에는 쓰지 않아요.</p></details>
     <details><summary>결과가 정확한가요?</summary><p>정답을 맞히는 검사가 아니라, 내 선택을 비춰보는 거울에 가까워요. 고민한 속도까지 결과에 반영돼요.</p></details>
     <p class="copy">© 2026 TYPI 타이피</p>
   </div>
@@ -514,9 +514,9 @@ window.DAJEONG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzqDDCtKU5G9T
     { m: '몽글한', d: '조용히 곁을 지키다, 문득 여운을 남기는' }
   ];
 
-  /* ---------- 에니어그램 연결 (8문항으로 보는 성향 힌트, 정식 검사 아님) ----------
+  /* ---------- 성향 유형 연결 (8문항으로 보는 성향 힌트, 정식 검사 아님) ----------
      문항마다 [A 선택지, B 선택지] → { 유형 번호: 가중치 }
-     유형 이름은 쓰는 검사지에 맞춰 EN만 바꾸면 돼요. 시트 '문항별 에니어 기준' 탭과 같은 내용이에요. */
+     유형 이름은 쓰는 검사지에 맞춰 EN만 바꾸면 돼요. 시트 '기준표' 탭과 같은 내용이에요. */
   var EN = ['', '개혁가', '조력가', '성취자', '예술가', '사색가', '충성가', '열정가', '도전자', '평화주의자'];
   var EM = [
     [{ 2: 2, 6: 1 }, { 5: 2, 8: 1 }],
@@ -731,13 +731,25 @@ window.DAJEONG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzqDDCtKU5G9T
   ['nm', 'ct'].forEach(function (id) { form[id].addEventListener('input', function () { $('f-' + id).classList.remove('bad'); }); });
   form.ag.addEventListener('change', function () { $('f-ag').classList.remove('bad'); });
 
+  /* 전화번호: 숫자만 받아서 010-1234-5678 모양으로 자동 정리 */
+  function fmtPhone(v) {
+    var d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function okPhone(v) { return /^(010\d{8}|01[16789]\d{7,8})$/.test(v.replace(/\D/g, '')); }
+  form.ct.addEventListener('input', function () { form.ct.value = fmtPhone(form.ct.value); });
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var nm = form.nm.value.trim(), ct = form.ct.value.trim(), ag = form.ag.checked;
+    var nm = form.nm.value.trim(), ct = fmtPhone(form.ct.value), ag = form.ag.checked;
+    var phoneOk = okPhone(ct);
     $('f-nm').classList.toggle('bad', !nm);
-    $('f-ct').classList.toggle('bad', !ct);
+    $('f-ct').classList.toggle('bad', !phoneOk);
     $('f-ag').classList.toggle('bad', !ag);
-    if (!nm || !ct || !ag) {
+    if (!nm || !phoneOk || !ag) {
       var bad = form.querySelector('.bad');
       if (bad) bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -755,11 +767,11 @@ window.DAJEONG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzqDDCtKU5G9T
       '이상형 타입': r.typeName,
       '타입 번호': r.typeNo,
       '평균 결정 속도(초)': Number(r.avgSec),
-      '에니어 1순위': enName(e[0].t) + ' (' + e[0].pct + '%)',
-      '에니어 2순위': enName(e[1].t) + ' (' + e[1].pct + '%)',
-      '에니어 3순위': enName(e[2].t) + ' (' + e[2].pct + '%)',
-      '에니어 최저(브레이크 후보)': brake.map(function (x) { return enName(x.t); }).join(' · ') + ' (' + low + '%)',
-      '에니어 9유형 점수': e.map(function (x) { return x.t + '번 ' + x.pct + '%'; }).join(' · ')
+      '성향 1순위': enName(e[0].t) + ' (' + e[0].pct + '%)',
+      '성향 2순위': enName(e[1].t) + ' (' + e[1].pct + '%)',
+      '성향 3순위': enName(e[2].t) + ' (' + e[2].pct + '%)',
+      '성향 최저(브레이크 후보)': brake.map(function (x) { return enName(x.t); }).join(' · ') + ' (' + low + '%)',
+      '성향 9유형 점수': e.map(function (x) { return x.t + '번 ' + x.pct + '%'; }).join(' · ')
     };
     S.ans.forEach(function (x, i) {
       var q = Q[i], label = x.k === 'a' ? q.a0 : q.b0;
