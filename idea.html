@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>TYPI 타이피 — 이상형 밸런스 게임</title>
+<meta name="description" content="내 타입을 알아보는 앱 TYPI. 둘 중 하나만 고르면 내가 끌리는 사람 타입이 나와요. 8문항, 1분이면 끝.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TYPI 타이피 — 이상형 밸런스 게임">
+<meta property="og:description" content="둘 중 하나만 골라봐. 16가지 이상형 타입 중 나는?">
+<meta property="og:url" content="https://typi.elsys1605012.workers.dev/ideal.html">
+<meta property="og:image" content="https://typi.elsys1605012.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<style>
+/* TYPI(타이피) — 이상형 밸런스 게임. 예능 자막 팝 스타일, 밝은 배경, 모바일 우선 */
+:root{
+  --ink:#16141A;--ink2:#2A2630;--mute:#5E5A66;--line:#E4E1EA;--soft:#F3F1F6;
+  --pink:#FF5FA2;--blue:#5C8BFF;--yellow:#FFD60A;--lime:#B8F03A;--purple:#A98BFF;--mint:#3FE0B5;--orange:#FF8A3D;--sky:#5CC8FF;--err:#C21F3A;
+  --disp:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --body:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --vh:100vh;
+}
+@supports(height:100dvh){:root{--vh:100dvh}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-synthesis:none;color:var(--ink);font:500 16px/1.6 var(--body);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;background:#fff}
+h1,h2,h3,p,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dots{background-color:#fff;background-image:radial-gradient(#E6E2EE 1.3px,transparent 1.6px);background-size:18px 18px}
+.app{position:relative;max-width:460px;min-height:var(--vh);margin:0 auto;background:#fff;overflow-x:hidden}
+@media(min-width:560px){
+  body{background-color:#F6F4F9;background-image:radial-gradient(#DDD8E6 1.4px,transparent 1.7px);background-size:22px 22px}
+  .app{border-left:3px solid var(--ink);border-right:3px solid var(--ink)}
+}
+.press{transition:transform .12s ease,box-shadow .12s ease}
+.press:active{transform:translateY(4px);box-shadow:0 0 0 var(--ink)!important}
+.logo{display:flex;align-items:center;gap:8px;font:900 23px/1 var(--disp);letter-spacing:.03em}
+.logo small{font:800 12.5px/1 var(--body);letter-spacing:0;color:var(--mute);margin-left:2px}
+.logo svg{width:30px;height:24px}
+.tl{display:flex;align-items:center;gap:10px}
+.home{flex:none;width:40px;height:40px;border:2.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink);color:var(--ink)}
+.home svg{width:18px;height:18px}
+.pill-btn{min-height:44px;padding:0 16px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;font-size:14px;font-weight:800;box-shadow:0 3px 0 var(--ink)}
+
+/* ---------- 시작 화면 ---------- */
+.intro{display:flex;flex-direction:column;min-height:var(--vh);padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));overflow:hidden}
+.intro .top{display:flex;align-items:center;justify-content:space-between}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 0 20px}
+.tag-dark{align-self:flex-start;font-size:15px;font-weight:800;padding:7px 14px;background:var(--ink);color:#fff;border-radius:99px;transform:rotate(-2deg)}
+.hl{display:flex;flex-direction:column;gap:12px;font-weight:900}
+.word{display:block;align-self:flex-start}
+.word span{display:block;padding:2px 18px 6px;border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);font:900 clamp(62px,21vw,86px)/1.08 var(--disp);animation:pop .55s cubic-bezier(.3,1.5,.5,1) backwards}
+.w1{transform:rotate(-3deg)}.w1 span{background:var(--yellow);animation-delay:.05s}
+.w2{transform:rotate(2deg);margin-left:34px}.w2 span{background:var(--pink);animation-delay:.15s}
+.w3row{display:flex;align-items:center;gap:14px}
+.w3{transform:rotate(-2deg)}.w3 span{background:var(--blue);animation-delay:.25s}
+.vs-badge{flex:none;width:clamp(76px,23vw,92px);height:clamp(76px,23vw,92px);border-radius:50%;background:var(--lime);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);display:grid;place-items:center;font:900 clamp(30px,9vw,36px)/1 var(--disp);animation:wobble 2.4s ease-in-out infinite}
+.stickers{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.st{font:900 17px/1.3 var(--disp);padding:6px 14px;border:2.5px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+.marq{margin:0 -22px 20px;padding:10px 0;overflow:hidden;background:var(--yellow);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.marq div{display:flex;width:max-content;animation:marquee 18s linear infinite}
+.marq span{white-space:nowrap;padding-right:22px;font:900 20px/1.3 var(--disp)}
+.lead{font-size:19px;font-weight:800;line-height:1.45;margin-bottom:6px}
+.sub{font-size:14.5px;font-weight:600;color:var(--mute);margin-bottom:18px}
+.cta{height:68px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--ink);border-radius:22px;background:var(--ink);color:#fff;font:900 27px/1 var(--disp);box-shadow:0 7px 0 var(--pink)}
+.cta svg{width:26px;height:26px}
+@media(max-height:700px){.word span{font-size:62px}.hero{gap:9px}}
+
+/* ---------- 질문 화면 ---------- */
+.qs{height:var(--vh);display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+.qhead{padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;flex-direction:column;gap:14px}
+.qbar{display:flex;align-items:center;gap:12px}
+.back{flex:none;width:44px;height:44px;padding:0;border:2.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 0 var(--ink)}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:8px;border-radius:99px;background:var(--line);transition:background .3s}
+.cnt{flex:none;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.qtitle{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.qtitle.enter{animation:inT .45s ease backwards}
+.round{font:900 15px/1.3 var(--disp);padding:3px 12px 4px;border:2.5px solid var(--ink);border-radius:99px;transform:rotate(-3deg)}
+.qtitle h1{font:900 clamp(28px,8.6vw,36px)/1.2 var(--disp)}
+.optwrap{flex:1;min-height:0;padding:4px 16px 22px;display:flex}
+.opts{position:relative;flex:1;display:flex;flex-direction:column;gap:14px}
+.opt{position:relative;overflow:hidden;flex:1 1 0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 22px 22px;text-align:left;border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink);color:var(--ink)}
+.opt.a{justify-content:flex-start}
+.opt.b{justify-content:flex-end}
+.opt .big{position:relative;font:900 clamp(25px,7.8vw,31px)/1.2 var(--disp)}
+.opt .small{position:relative;font-size:15px;font-weight:800;color:var(--ink2)}
+.opt .mark{position:absolute;right:8px;font:900 170px/1 var(--disp);color:transparent;-webkit-text-stroke:2.5px rgba(22,20,26,.2);pointer-events:none}
+.opt.a .mark{bottom:-46px}.opt.b .mark{top:-40px}
+.stamp{position:absolute;right:18px;padding:4px 14px 6px;font:900 28px/1.2 var(--disp);background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);opacity:0;pointer-events:none}
+.opt.a .stamp{bottom:20px}.opt.b .stamp{top:20px}
+.opts.picking .opt{transition:flex-grow .5s cubic-bezier(.2,.9,.25,1.15),opacity .3s ease,transform .12s ease,box-shadow .12s ease}
+.opts.pa .opt.a,.opts.pb .opt.b{flex-grow:4}
+.opts.pa .opt.b,.opts.pb .opt.a{flex-grow:.32;opacity:.45}
+.opts.pa .opt.a .stamp,.opts.pb .opt.b .stamp{animation:stamp .4s cubic-bezier(.3,1.6,.5,1) both}
+.opts.enter .opt.a{animation:inL .5s cubic-bezier(.2,.9,.25,1.1) backwards}
+.opts.enter .opt.b{animation:inR .5s cubic-bezier(.2,.9,.25,1.1) .06s backwards}
+.vs{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;z-index:3;pointer-events:none;transition:opacity .2s}
+.opts.pa .vs,.opts.pb .vs{opacity:0}
+.vs-in{position:absolute;inset:0;animation:wobble 2.4s ease-in-out infinite}
+.vs.hurry .vs-in{animation:shake .35s ease-in-out infinite}
+.vs svg{position:absolute;inset:0}
+.vs-core{position:absolute;inset:15px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center;font:900 30px/1 var(--disp)}
+.bubble{position:absolute;left:-70px;right:-70px;bottom:100%;margin-bottom:6px;display:none;justify-content:center}
+.vs.hurry .bubble{display:flex}
+.bubble span{white-space:nowrap;padding:6px 14px;font-size:15px;font-weight:800;background:#fff;border:2.5px solid var(--ink);border-radius:99px;box-shadow:2px 3px 0 var(--ink);animation:pop .3s ease both}
+
+/* ---------- 결과 화면 ---------- */
+.res{padding:calc(16px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px;min-height:var(--vh)}
+.res .top{display:flex;align-items:center;justify-content:space-between}
+.card{position:relative;border:3px solid var(--ink);border-radius:30px;box-shadow:0 8px 0 var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;animation:pop .65s cubic-bezier(.3,1.4,.5,1) backwards}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.typeno{padding:5px 12px;background:#fff;border:2.5px solid var(--ink);border-radius:10px;font:900 15px/1.3 var(--disp);transform:rotate(-4deg)}
+.icon{width:86px;height:86px;margin:-6px -6px 0 0;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:3px 4px 0 var(--ink);display:grid;place-items:center;transform:rotate(8deg)}
+.icon svg{width:46px;height:46px}
+.card .lab{font-size:16px;font-weight:800}
+.outline{color:#fff;text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),0 8px 0 var(--ink)}
+.tname{font:900 clamp(50px,16vw,64px)/1.08 var(--disp);margin:4px 0 8px}
+.tname span{display:block}
+.tagline{font-size:17px;font-weight:800;line-height:1.45}
+.desc{font-size:15.5px;font-weight:600;line-height:1.65;color:#1F1C24}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:6px 12px;background:#fff;border:2px solid var(--ink);border-radius:99px;font-size:14px;font-weight:800}
+.box{border:3px solid var(--ink);border-radius:26px;box-shadow:0 6px 0 var(--ink);animation:rise .5s ease backwards}
+.h2{font:900 25px/1.25 var(--disp)}
+.note{font-size:13.5px;font-weight:600;color:var(--mute);margin-top:4px}
+.axis{background:#fff;padding:20px 18px 22px;display:flex;flex-direction:column;gap:18px;animation-delay:.15s}
+.bar{display:flex;flex-direction:column;gap:7px}
+.bar-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bar-h small{font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.06em}
+.bar-h b{font:900 20px/1.2 var(--disp)}
+.track{height:18px;border:2.5px solid var(--ink);border-radius:99px;background:#EDEAF2;overflow:hidden;display:flex}
+.fill{height:100%;box-shadow:2.5px 0 0 var(--ink);transform-origin:left center;animation:grow .9s cubic-bezier(.2,.9,.3,1) .35s backwards}
+.poles{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);font-weight:500}
+.poles .on{font-weight:800}
+.speed{background:var(--lime);padding:20px 18px;display:flex;flex-direction:column;gap:14px;animation-delay:.25s}
+.speed-top{display:flex;align-items:center;gap:16px}
+.sec{font:900 54px/1 var(--disp)}.sec small{font-size:26px}
+.speed-lab{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.speed-lab small{font-size:13px;font-weight:800;letter-spacing:.04em}
+.speed-type{font:900 19px/1.3 var(--disp);padding:3px 10px 4px;background:#fff;border:2.5px solid var(--ink);border-radius:10px;transform:rotate(-3deg)}
+.speed p{font-size:15px;font-weight:700;line-height:1.55}
+.fast{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.fast small{font-size:12.5px;font-weight:800;color:var(--mute)}
+.fast span{font-size:15px;font-weight:800;line-height:1.45}
+.lock{background:#fff;overflow:hidden;animation-delay:.35s}
+.lock-h{background:var(--yellow);border-bottom:3px solid var(--ink);padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.lock-chip{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;padding:5px 11px;background:var(--ink);color:#fff;border-radius:99px}
+.lock-h h2{font:900 27px/1.25 var(--disp)}
+.lock-b{padding:18px;display:flex;flex-direction:column;gap:16px}
+.locked{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.locked li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--soft);border-radius:14px;font-size:15px;font-weight:800;line-height:1.4}
+.locked li i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.dash{height:3px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 15px)}
+.lock-b>p{font-size:15px;font-weight:700;line-height:1.5}
+.fld{display:flex;flex-direction:column;gap:7px}
+.fld>label{font-size:14.5px;font-weight:800}
+.fld input[type=text],.fld input[type=tel]{height:56px;width:100%;padding:0 16px;border:2.5px solid var(--ink);border-radius:16px;background:#fff;font:inherit;font-size:17px;font-weight:600;color:var(--ink)}
+.fld input::placeholder{color:#7A7582}
+.fld input:focus{outline:none;box-shadow:0 0 0 4px var(--yellow)}
+.fld.bad input[type=text],.fld.bad input[type=tel]{border-color:var(--err)}
+.err{display:none;font-size:13.5px;font-weight:700;color:var(--err)}
+.fld.bad .err{display:block}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink2);cursor:pointer}
+.agree input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}
+.submit{height:64px;width:100%;border:3px solid var(--ink);border-radius:20px;background:var(--pink);font:900 24px/1 var(--disp);box-shadow:0 6px 0 var(--ink)}
+.submit[disabled]{opacity:.6;cursor:wait}
+.form-msg{display:none;font-size:14px;font-weight:700;color:var(--err)}
+.share{height:56px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid var(--ink);border-radius:18px;background:#fff;font-size:16px;font-weight:800;box-shadow:0 5px 0 var(--ink)}
+.link-btn{align-self:center;min-height:44px;padding:10px 16px;background:none;border:0;font-size:15px;font-weight:700;color:var(--mute);text-decoration:underline}
+
+.moments{background:#fff;padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px;animation-delay:.1s}
+.moments ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.moments li{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:700;line-height:1.5}
+.moments li b{flex:none;width:30px;height:30px;margin-top:-1px;border-radius:9px;border:2.5px solid var(--ink);display:grid;place-items:center;font:900 15px/1 var(--disp);transform:rotate(-4deg)}
+.tip{background:var(--purple);padding:20px 18px;display:flex;flex-direction:column;gap:10px;animation-delay:.2s}
+.kicker{align-self:flex-start;font-size:12.5px;font-weight:800;padding:4px 10px;background:#fff;border:2px solid var(--ink);border-radius:99px}
+.tip p{font-size:16px;font-weight:700;line-height:1.6}
+.rev{background:#fff;padding:18px;display:flex;gap:14px;align-items:center;animation-delay:.3s}
+.rev .icon{flex:none;margin:0;width:72px;height:72px;transform:rotate(-6deg)}
+.rev .icon svg{width:38px;height:38px}
+.rev-t{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rev-t b{font:900 23px/1.2 var(--disp)}
+.rev-t p{font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink2)}
+.bar-h small em{font-style:normal;color:var(--ink);margin-left:6px;padding:1px 7px;border:1.5px solid var(--ink);border-radius:99px;letter-spacing:0}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;max-width:460px;margin:0 auto;padding:22px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 45%);pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+.sticky.off{transform:translateY(110%);opacity:0}
+.sticky button{pointer-events:auto;width:100%;height:60px;display:flex;align-items:center;justify-content:center;gap:8px;border:3px solid var(--ink);border-radius:20px;background:var(--pink);font:900 22px/1 var(--disp);box-shadow:0 5px 0 var(--ink)}
+.sticky.off button{pointer-events:none}
+
+/* ---------- 분석 중 화면 ---------- */
+.load{min-height:var(--vh);background:var(--yellow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px 28px;text-align:center}
+.spin{width:120px;height:120px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;font:900 44px/1 var(--disp);animation:spin 1s cubic-bezier(.6,0,.4,1) infinite}
+.load h1{font:900 52px/1.1 var(--disp)}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:310px}
+.steps li{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;font-weight:800;font-size:16px;text-align:left;opacity:.35;transform:scale(.97);transition:opacity .25s,transform .25s}
+.steps li.on{opacity:1;transform:none}
+.steps li i{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;background:#fff;transition:background .2s}
+.steps li i svg{opacity:0;transition:opacity .2s}
+.steps li.done i{background:var(--ink)}.steps li.done i svg{opacity:1}
+
+/* ---------- 완료 화면 ---------- */
+.done{position:relative;overflow:hidden;min-height:var(--vh);background:var(--pink);display:flex;flex-direction:column;padding:calc(26px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom))}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-40px;border:2px solid var(--ink);animation:fall linear infinite}
+.done-c{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px;padding:20px 0}
+.check{width:112px;height:112px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 7px 0 var(--ink);display:grid;place-items:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.done h1{font:900 60px/1.1 var(--disp)}
+.done-c p{font-size:18px;font-weight:800;line-height:1.6}
+.done-btns{position:relative;display:flex;flex-direction:column;gap:12px}
+.btn-ink{height:64px;border:3px solid var(--ink);border-radius:20px;background:var(--ink);color:#fff;font:900 24px/1 var(--disp);box-shadow:0 6px 0 #fff}
+.btn-white{height:56px;border:3px solid var(--ink);border-radius:18px;background:#fff;font-size:16px;font-weight:800;box-shadow:0 5px 0 var(--ink)}
+
+/* ---------- 안내 팝업 · 토스트 ---------- */
+dialog.info{width:min(440px,calc(100% - 28px));max-height:calc(var(--vh) - 40px);padding:0;border:3px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);color:var(--ink);background:#fff}
+dialog.info::backdrop{background:rgba(22,20,26,.35)}
+.info-in{padding:22px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.info-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.x{width:44px;height:44px;padding:0;border:2.5px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center}
+.info details{border:2.5px solid var(--ink);border-radius:16px;padding:0 16px;background:#fff}
+.info summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;font-weight:800;font-size:16px}
+.info summary::-webkit-details-marker{display:none}
+.info summary::after{content:"+";font:900 24px/1 var(--disp);transition:transform .2s}
+.info details[open] summary::after{transform:rotate(45deg)}
+.info details p{padding:0 0 14px;font-size:15px;color:var(--ink2);line-height:1.6}
+.info .copy{margin-top:6px;font-size:13px;color:var(--mute);text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;padding:12px 18px;background:#fff;border:2.5px solid var(--ink);border-radius:99px;box-shadow:0 4px 0 var(--ink);font-weight:800;font-size:15px;transition:opacity .25s,transform .25s;z-index:50;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 모션 ---------- */
+@keyframes inL{from{transform:translateX(-70px) rotate(-5deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes inR{from{transform:translateX(70px) rotate(5deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes inT{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes wobble{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(5deg) scale(1.07)}}
+@keyframes shake{0%,100%{transform:rotate(-8deg) translateX(0)}25%{transform:rotate(-15deg) translateX(-5px)}75%{transform:rotate(-1deg) translateX(5px)}}
+@keyframes stamp{0%{transform:rotate(-12deg) scale(2.4);opacity:0}60%{transform:rotate(-12deg) scale(.9);opacity:1}100%{transform:rotate(-12deg) scale(1);opacity:1}}
+@keyframes pop{0%{transform:scale(.55);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.1)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(110vh) rotate(560deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- 시작 화면 -->
+<section class="intro dots" id="s-intro">
+  <div class="top">
+    <div class="tl"><a class="home press" href="./" aria-label="메뉴로"><svg viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="logo"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="10" cy="12" r="9" fill="#FF5FA2" stroke="#16141A" stroke-width="2"/><circle cx="20" cy="12" r="9" fill="#5C8BFF" fill-opacity=".9" stroke="#16141A" stroke-width="2"/></svg>TYPI<small>내 타입 알아보기</small></div></div>
+    <button type="button" class="pill-btn press" id="infoBtn">TYPI가 뭐예요?</button>
+  </div>
+  <div class="hero">
+    <span class="tag-dark">둘 중 하나만 골라!</span>
+    <h1 class="hl">
+      <span class="word w1"><span>이상형</span></span>
+      <span class="word w2"><span>밸런스</span></span>
+      <span class="w3row"><span class="word w3"><span>게임</span></span><span class="vs-badge" aria-hidden="true">VS</span></span>
+    </h1>
+    <div class="stickers">
+      <span class="st" style="background:var(--lime);transform:rotate(-3deg)">8문항</span>
+      <span class="st" style="background:var(--purple);transform:rotate(2deg)">1분이면 끝</span>
+      <span class="st" style="background:var(--mint);transform:rotate(-1deg)">고민은 5초</span>
+    </div>
+  </div>
+  <div class="marq" aria-hidden="true"><div>
+    <span>다정 표현 VS 은근 츤데레 ✦ 계획형 VS 즉흥형 ✦ 바로 화해 VS 하루 생각 ✦ 함께 그리는 미래 VS 지금의 설렘 ✦</span>
+    <span>다정 표현 VS 은근 츤데레 ✦ 계획형 VS 즉흥형 ✦ 바로 화해 VS 하루 생각 ✦ 함께 그리는 미래 VS 지금의 설렘 ✦</span>
+  </div></div>
+  <p class="lead">둘 중 하나만 고르면,<br>내가 끌리는 사람 타입이 나와요.</p>
+  <p class="sub">16가지 이상형 타입 중 나는 뭘까?</p>
+  <button type="button" class="cta press" data-start>시작하기<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button>
+</section>
+
+<!-- 질문 화면 -->
+<section class="qs dots" id="s-q" hidden>
+  <div class="qhead">
+    <div class="qbar">
+      <button type="button" class="back press" id="back" aria-label="이전으로"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="segs" id="segs" aria-hidden="true"></div>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="qtitle" id="qtitle" aria-live="polite">
+      <span class="round" id="round"></span>
+      <h1 id="qtext"></h1>
+    </div>
+  </div>
+  <div class="optwrap">
+    <div class="opts" id="opts">
+      <button type="button" class="opt a press" id="optA">
+        <span class="mark" aria-hidden="true">A</span>
+        <span class="big" id="a0"></span>
+        <span class="small" id="a1"></span>
+        <span class="stamp" aria-hidden="true">이거지!</span>
+      </button>
+      <button type="button" class="opt b press" id="optB">
+        <span class="mark" aria-hidden="true">B</span>
+        <span class="big" id="b0"></span>
+        <span class="small" id="b1"></span>
+        <span class="stamp" aria-hidden="true">이거지!</span>
+      </button>
+      <div class="vs" id="vs" aria-hidden="true">
+        <div class="bubble"><span>직감으로 골라!</span></div>
+        <div class="vs-in">
+          <svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="50" fill="#fff" stroke="#16141A" stroke-width="3"/><circle id="ring" cx="52" cy="52" r="43" fill="none" stroke="#16141A" stroke-width="6" stroke-linecap="round" transform="rotate(-90 52 52)" stroke-dasharray="270.2" stroke-dashoffset="0"/></svg>
+          <div class="vs-core">VS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 분석 중 -->
+<section class="load" id="s-load" hidden>
+  <div class="spin" aria-hidden="true">VS</div>
+  <h1 class="outline">두구두구…</h1>
+  <ol class="steps" id="steps" aria-live="polite">
+    <li><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>고른 답 8개 모으는 중</li>
+    <li><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>고민한 시간 재는 중</li>
+    <li><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>16가지 타입과 맞춰보는 중</li>
+  </ol>
+</section>
+
+<!-- 결과 화면 -->
+<section class="res dots" id="s-result" hidden>
+  <div class="top">
+    <div class="tl"><a class="home press" href="./" aria-label="메뉴로"><svg viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="logo"><svg viewBox="0 0 30 24" aria-hidden="true"><circle cx="10" cy="12" r="9" fill="#FF5FA2" stroke="#16141A" stroke-width="2"/><circle cx="20" cy="12" r="9" fill="#5C8BFF" fill-opacity=".9" stroke="#16141A" stroke-width="2"/></svg>TYPI</div></div>
+    <button type="button" class="pill-btn press" data-start>다시 하기</button>
+  </div>
+
+  <div class="card" id="card">
+    <div class="card-top">
+      <span class="typeno" id="typeNo"></span>
+      <div class="icon" id="icon" aria-hidden="true"></div>
+    </div>
+    <div>
+      <span class="lab">내가 끌리는 사람은</span>
+      <h1 class="tname outline"><span id="tMod"></span><span id="tNoun"></span></h1>
+    </div>
+    <p class="tagline" id="tagline"></p>
+    <p class="desc" id="desc"></p>
+    <div class="tags" id="tags"></div>
+  </div>
+
+  <div class="box moments">
+    <h2 class="h2">이런 순간에 마음이 움직여요</h2>
+    <ol id="moments"></ol>
+  </div>
+
+  <div class="box axis">
+    <div><h2 class="h2">내 이상형의 결</h2><p class="note">내가 끌리는 사람이 어느 쪽에 가까운지예요. 빨리 고른 선택일수록 더 크게 반영했어요.</p></div>
+    <div id="bars" style="display:flex;flex-direction:column;gap:18px"></div>
+  </div>
+
+  <div class="box speed">
+    <div class="speed-top">
+      <div class="sec"><span id="avgSec"></span><small>초</small></div>
+      <div class="speed-lab"><small>평균 결정 속도</small><span class="speed-type" id="speedType"></span></div>
+    </div>
+    <p id="speedDesc"></p>
+    <div class="fast"><small id="fastLab"></small><span id="fastTxt"></span></div>
+  </div>
+
+  <div class="box tip">
+    <span class="kicker">끌리는 만큼 조심할 포인트</span>
+    <p id="tip"></p>
+  </div>
+
+  <div class="box rev">
+    <div class="icon" id="revIcon" aria-hidden="true"></div>
+    <div class="rev-t">
+      <small style="font-size:12.5px;font-weight:800;color:var(--mute)">의외로 끌릴 수 있는 반전 타입</small>
+      <b id="revName"></b>
+      <p id="revDesc"></p>
+    </div>
+  </div>
+
+  <div class="box lock" id="lockBox">
+    <div class="lock-h">
+      <span class="lock-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>잠긴 리포트</span>
+      <h2>여기까지는 맛보기.<br>진짜 해석은 리포트에서</h2>
+    </div>
+    <form class="lock-b" id="form" novalidate>
+      <ul class="locked">
+        <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>8문항 선택, 하나하나의 해석</span></li>
+        <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>내 선택으로 본 나의 성향 타입</span></li>
+        <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span id="lockType"></span></li>
+        <li><i aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span>내가 매번 비슷한 사람에게 끌리는 이유</span></li>
+      </ul>
+      <div class="dash" aria-hidden="true"></div>
+      <p>이름이랑 전화번호만 남겨주세요.<br>카톡이나 문자로 보내드려요.</p>
+      <div class="fld" id="f-nm">
+        <label for="nm">이름</label>
+        <input id="nm" name="nm" type="text" autocomplete="name" placeholder="예: 홍길동" maxlength="20">
+        <span class="err">이름을 입력해 주세요.</span>
+      </div>
+      <div class="fld" id="f-ct">
+        <label for="ct">전화번호</label>
+        <input id="ct" name="ct" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" maxlength="13">
+        <span class="err">휴대폰 번호를 정확히 입력해 주세요.</span>
+      </div>
+      <div class="fld" id="f-ag">
+        <label class="agree"><input id="ag" name="ag" type="checkbox"><span>이름·전화번호 수집과 이용에 동의해요. 리포트 전달과 관련 안내에만 쓰여요.</span></label>
+        <span class="err">리포트를 받으려면 동의가 필요해요.</span>
+      </div>
+      <p class="form-msg" id="formMsg" role="alert"></p>
+      <button type="submit" class="submit press" id="submitBtn">리포트 무료로 받기</button>
+    </form>
+  </div>
+
+  <button type="button" class="share press" data-share><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>친구한테도 시켜보기</button>
+  <button type="button" class="link-btn" data-start>처음부터 다시 하기</button>
+
+  <div class="sticky" id="sticky">
+    <button type="button" class="press" id="toForm">상세 리포트 무료로 받기<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13"/><path d="M6 12l6 6 6-6"/></svg></button>
+  </div>
+</section>
+
+<!-- 완료 화면 -->
+<section class="done" id="s-done" hidden>
+  <div class="conf" id="conf" aria-hidden="true"></div>
+  <div class="done-c">
+    <div class="check"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 class="outline">접수 완료!</h1>
+    <p><span id="doneName"></span>님의 ‘<span id="doneType"></span>’<br>상세 리포트를 남겨주신 번호로<br>보내드릴게요.</p>
+    <span class="typeno" id="doneNo" style="transform:rotate(-3deg)"></span>
+  </div>
+  <div class="done-btns">
+    <button type="button" class="btn-ink press" data-share>친구한테도 시켜보기</button>
+    <button type="button" class="btn-white press" id="toResult">내 결과 다시 보기</button>
+    <button type="button" class="btn-white press" id="toIntro">처음 화면으로</button>
+  </div>
+</section>
+
+</div>
+
+<!-- 안내 팝업 -->
+<dialog class="info" id="info" aria-labelledby="infoTitle">
+  <div class="info-in">
+    <div class="info-top">
+      <h2 class="h2" id="infoTitle">TYPI가 뭐예요?</h2>
+      <button type="button" class="x" id="infoClose" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <details open><summary>어떤 앱이에요?</summary><p>TYPI(타이피)는 내 타입을 알아보는 앱이에요. 이 밸런스 게임은 내가 끌리는 사람이 어떤 타입인지 알려줘요.</p></details>
+    <details><summary>소개팅 앱인가요?</summary><p>아니요. 누군가를 연결해주는 서비스가 아니라, 내가 어떤 사람에게 끌리는지 알아보는 게임이에요.</p></details>
+    <details><summary>비용이 드나요?</summary><p>게임도, 상세 리포트도 무료예요.</p></details>
+    <details><summary>전화번호는 왜 받나요?</summary><p>상세 리포트를 보내드리기 위해서예요. 리포트 전달과 관련 안내 외에는 쓰지 않아요.</p></details>
+    <details><summary>결과가 정확한가요?</summary><p>정답을 맞히는 검사가 아니라, 내 선택을 비춰보는 거울에 가까워요. 고민한 속도까지 결과에 반영돼요.</p></details>
+    <p class="copy">© 2026 TYPI 타이피</p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* 구글 시트 연결: Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)를 넣으면 접수가 시트에 한 줄씩 쌓여요.
+   비워두면 화면에서만 접수 처리되고 아무 데도 저장되지 않아요. */
+window.DAJEONG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzqDDCtKU5G9TEswk-sgSVZPSD0VwskuWq4_IbkHlwHbVTJcj0i7atig1uQJ686LnM/exec';
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var TIME = 5000;          /* 질문당 고민 시간(ms) — 바꾸면 시작 화면 '고민은 5초' 문구도 같이 바꿔주세요 */
+  var RING = 270.2;
+
+  var Q = [
+    { t: '연락 스타일은?', ax: 0, a0: '하루 종일 조잘조잘 연락', a1: '점심 메뉴까지 공유하는 사이', b0: '연락은 짧게, 만나면 진하게', b1: '폰보다 얼굴 보고 얘기하는 게 좋아', ca: '#FF5FA2', cb: '#5C8BFF' },
+    { t: '애정 표현은?', ax: 0, a0: '사랑한다는 말, 매일 해주는 사람', a1: '표현은 아끼면 손해', b0: '말없이 내 것까지 챙겨오는 사람', b1: '우산은 늘 내 쪽으로 기울어 있음', ca: '#FFD60A', cb: '#A98BFF' },
+    { t: '첫 데이트 준비는?', ax: 1, a0: '맛집 예약까지 끝낸 계획형', a1: '동선, 웨이팅, 플랜B까지 완벽', b0: '일단 만나서 정하는 즉흥형', b1: '오늘은 발길 닿는 대로', ca: '#B8F03A', cb: '#FF7A1A' },
+    { t: '둘이 여행 간다면?', ax: 1, a0: '시간 단위로 짠 2박 3일', a1: '일정표 공유 링크부터 보내줌', b0: '비행기표만 끊고 일단 출발', b1: '숙소는 가서 정하면 되지', ca: '#3FE0B5', cb: '#FF5A4E' },
+    { t: '다퉜을 때 그 사람은?', ax: 2, a0: '그 자리에서 바로 푸는 사람', a1: '자기 전엔 무조건 화해', b0: '하루 생각하고 다시 얘기하는 사람', b1: '감정 가라앉히고 차분하게', ca: '#FF8A3D', cb: '#5CC8FF' },
+    { t: '내가 속상한 날, 그 사람은?', ax: 2, a0: '바로 전화해서 같이 얘기해주는 사람', a1: '해결책까지 같이 찾아줌', b0: '조용히 옆에 있어주는 사람', b1: '말보다 따뜻한 침묵', ca: '#FFD60A', cb: '#FF5FA2' },
+    { t: '미래 얘기를 할 때?', ax: 3, a0: '5년 뒤까지 같이 그리는 사람', a1: '적금, 이사, 반려동물 계획까지', b0: '오늘 하루에 진심인 사람', b1: '미래보다 지금 이 순간', ca: '#A98BFF', cb: '#B8F03A' },
+    { t: '어떤 연애가 끌려?', ax: 3, a0: '오래된 친구처럼 편안한 연애', a1: '잠옷 차림도 괜찮은 사이', b0: '만날 때마다 두근거리는 연애', b1: '몇 년이 지나도 처음처럼', ca: '#5C8BFF', cb: '#FF7A1A' }
+  ];
+
+  var AX = [
+    { name: '표현', p: ['다정 표현', '은근 츤데레'], c: '#FF5FA2',
+      mo: ['자기 전 ‘잘 자’ 한마디로 하루를 닫아줄 때', '말없이 내 커피까지 사 들고 나타날 때'],
+      tip: ['표현 많은 사람에게 끌리는 만큼, 연락이 뜸한 날엔 마음이 식었다고 단정하기 쉬워요. 그냥 바쁜 날도 있다는 걸 먼저 떠올려 보세요.',
+            '말보다 행동을 보는 편이라, 표현이 적은 사람의 무심함까지 좋게 해석하기 쉬워요. 내 서운함은 먼저 말로 꺼내는 게 좋아요.'] },
+    { name: '리듬', p: ['계획형', '즉흥형'], c: '#B8F03A',
+      mo: ['지나가듯 말한 식당을 기억했다가 예약해뒀을 때', '퇴근길에 갑자기 ‘바다 보러 갈래?’ 할 때'],
+      tip: ['준비성 있는 사람에게 끌리는 만큼, 상대의 즉흥 제안이 성의 없어 보일 수 있어요. 계획 없는 하루도 데이트라는 걸 기억해 두세요.',
+            '설렘을 주는 사람에게 끌리지만, 약속이 자주 바뀌면 지치는 것도 나예요. 꼭 지켜야 할 것 하나는 미리 정해두세요.'] },
+    { name: '갈등', p: ['바로 대화', '숨 고르기'], c: '#5CC8FF',
+      mo: ['서운한 걸 그날 바로 꺼내서 웃으며 풀 때', '하루 지나 차분하게 ‘어제 내가 미안했어’ 할 때'],
+      tip: ['바로 푸는 게 편한 만큼, 시간이 필요한 사람을 피하는 걸로 오해하기 쉬워요. ‘언제 얘기할까?’ 하고 시간을 정해보세요.',
+            '차분한 사람에게 끌리는 만큼, 나도 서운함을 오래 묵혀두기 쉬워요. 쌓이기 전에 짧게라도 말해두세요.'] },
+    { name: '방향', p: ['함께 그리는 미래', '지금의 설렘'], c: '#A98BFF',
+      mo: ['‘우리 나중에’로 시작하는 말을 자연스럽게 할 때', '오늘 데이트 하나에 온 마음을 쏟을 때'],
+      tip: ['미래를 같이 그리는 사람에게 끌리는 만큼, 초반부터 결론을 서두르기 쉬워요. 지금 나누는 대화를 먼저 즐겨보세요.',
+            '두근거림에 끌리는 만큼, 편안해지는 순간을 마음이 식은 걸로 착각하기 쉬워요. 편안함도 가까워졌다는 신호예요.'] }
+  ];
+
+  var SVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#16141A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var NOUN = [
+    { n: '햇살', c: '#FFD60A', d: '매일 같은 온도로 따뜻한 사람. 연락도 약속도 꾸준해서, 옆에 있으면 하루가 환해져요.',
+      svg: SVG('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>') },
+    { n: '불꽃', c: '#FF8A3D', d: '표현도 많고 즉흥도 많은 사람. 같이 있으면 평범한 화요일도 이벤트가 돼요.',
+      svg: SVG('<path d="M12 21.5c-3.9 0-6.6-2.7-6.6-6.3 0-3.4 2.4-5.4 3.7-7.7.4 1.7 1.3 2.9 2.6 3.5-.3-3 1-5.8 3.3-7.8.2 3.4 3.6 5.9 3.6 10.8 0 4.3-2.7 7.5-6.6 7.5z"/><path d="M12 21.5c-1.7 0-2.9-1.2-2.9-2.9 0-1.8 1.5-2.8 2.3-4.3.9 1.4 3.5 2.4 3.5 4.5 0 1.6-1.2 2.7-2.9 2.7z"/>') },
+    { n: '등대', c: '#5CC8FF', d: '말은 적어도 늘 같은 자리에서 길을 비춰주는 사람. 티 안 내고 미리 다 챙겨둬요.',
+      svg: SVG('<path d="M9 21l1.2-10.5h3.6L15 21"/><path d="M8.6 10.5h6.8"/><path d="M10 10.5V8a2 2 0 0 1 4 0v2.5"/><path d="M12 3v2.2"/><path d="M3.5 6.2l3.6 1.4M20.5 6.2l-3.6 1.4"/><path d="M6 21h12"/><path d="M10.4 15.5h3.2"/>') },
+    { n: '바람', c: '#3FE0B5', d: '무심한 듯 불쑥 다가오는 사람. 예고 없이 건네는 다정함에 더 설레요.',
+      svg: SVG('<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h6"/>') }
+  ];
+
+  var MOD = [
+    { m: '단단한', d: '서운한 건 바로 말하고, 같이 미래를 쌓아가는' },
+    { m: '솔직한', d: '마음을 숨기지 않고, 지금 이 순간에 진심인' },
+    { m: '잔잔한', d: '감정을 한 번 고르고, 오래 곁에 머무는' },
+    { m: '몽글한', d: '조용히 곁을 지키다, 문득 여운을 남기는' }
+  ];
+
+  /* ---------- 성향 유형 연결 (8문항으로 보는 성향 힌트, 정식 검사 아님) ----------
+     문항마다 [A 선택지, B 선택지] → { 유형 번호: 가중치 }
+     유형 이름은 쓰는 검사지에 맞춰 EN만 바꾸면 돼요. 시트 '기준표' 탭과 같은 내용이에요. */
+  var EN = ['', '개혁가', '조력가', '성취자', '예술가', '사색가', '충성가', '열정가', '도전자', '평화주의자'];
+  var EM = [
+    [{ 2: 2, 6: 1 }, { 5: 2, 8: 1 }],
+    [{ 4: 2, 2: 1 }, { 1: 1, 5: 1, 9: 1 }],
+    [{ 1: 2, 3: 1 }, { 7: 2, 8: 1 }],
+    [{ 3: 2, 6: 1 }, { 8: 2, 7: 1 }],
+    [{ 8: 2, 1: 1 }, { 5: 2, 9: 1 }],
+    [{ 6: 2, 3: 1, 2: 1 }, { 4: 2, 9: 1, 5: 1 }],
+    [{ 6: 2, 3: 2, 1: 1 }, { 7: 2, 9: 1, 4: 1 }],
+    [{ 9: 2, 2: 1 }, { 4: 2, 7: 1 }]
+  ];
+  /* 시트 1행 제목과 글자 하나까지 같아야 그 칸에 들어가요 */
+  var QH = ['Q1 연락 스타일', 'Q2 애정 표현', 'Q3 첫 데이트', 'Q4 여행', 'Q5 다퉜을 때', 'Q6 속상한 날', 'Q7 미래 얘기', 'Q8 연애 온도'];
+
+  function speedW(ms) { return 1 + Math.max(0, Math.min(1, (3000 - ms) / 2500)) * 0.6; }
+  function enName(t) { return t + '번 ' + EN[t]; }
+  function enTags(map) {
+    return Object.keys(map).map(Number).sort(function (a, b) { return map[b] - map[a] || a - b; }).map(enName).join(' · ');
+  }
+  /* 유형별 점수 = 고른 선택지에서 받은 점수 ÷ 그 유형이 받을 수 있었던 최대 점수 (빨리 고를수록 가중) */
+  function enn(ans) {
+    var num = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], den = num.slice();
+    ans.forEach(function (x, i) {
+      if (!x) return;
+      var w = speedW(x.ms), a = EM[i][0], b = EM[i][1], c = x.k === 'a' ? a : b;
+      for (var t = 1; t <= 9; t++) {
+        var m = Math.max(a[t] || 0, b[t] || 0);
+        if (!m) continue;
+        den[t] += w * m;
+        num[t] += w * (c[t] || 0);
+      }
+    });
+    var list = [];
+    for (var t = 1; t <= 9; t++) list.push({ t: t, pct: den[t] ? Math.round(100 * num[t] / den[t]) : 0, num: num[t] });
+    return list.sort(function (x, y) { return y.pct - x.pct || y.num - x.num || x.t - y.t; });
+  }
+  function level(w) { return w >= 85 ? '확실함' : w >= 70 ? '꽤 뚜렷' : '반반'; }
+
+  var S = { i: 0, ans: [], picked: false, t0: 0, raf: 0, to: 0, lt: [], r: null };
+  var screens = { intro: $('s-intro'), q: $('s-q'), load: $('s-load'), result: $('s-result'), done: $('s-done') };
+
+  function show(name) {
+    Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
+    window.scrollTo(0, 0);
+    if (name !== 'q') { cancelAnimationFrame(S.raf); clearTimeout(S.to); }
+    if (name !== 'load') { S.lt.forEach(clearTimeout); S.lt = []; }
+  }
+
+  /* ---------- 질문 ---------- */
+  var opts = $('opts'), vs = $('vs'), ring = $('ring'), qt = $('qtitle'), segs = $('segs');
+  segs.innerHTML = Q.map(function () { return '<i></i>'; }).join('');
+
+  function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  function renderQ() {
+    var q = Q[S.i];
+    S.picked = false;
+    opts.classList.remove('picking', 'pa', 'pb');
+    vs.classList.remove('hurry');
+    $('round').textContent = 'ROUND ' + String(S.i + 1).padStart(2, '0');
+    $('round').style.background = q.ca;
+    $('qtext').textContent = q.t;
+    $('cnt').textContent = (S.i + 1) + ' / ' + Q.length;
+    $('a0').textContent = q.a0; $('a1').textContent = q.a1;
+    $('b0').textContent = q.b0; $('b1').textContent = q.b1;
+    $('optA').style.background = q.ca;
+    $('optB').style.background = q.cb;
+    Array.prototype.forEach.call(segs.children, function (el, j) {
+      el.style.background = j < S.i ? '#16141A' : j === S.i ? q.ca : '';
+    });
+    ring.style.strokeDashoffset = '0';
+    restart(opts, 'enter');
+    restart(qt, 'enter');
+    S.t0 = performance.now();
+    cancelAnimationFrame(S.raf);
+    var step = function (now) {
+      if (S.picked) return;
+      var remain = Math.max(0, 1 - (now - S.t0) / TIME);
+      ring.style.strokeDashoffset = (RING * (1 - remain)).toFixed(1);
+      if (remain <= 0) { vs.classList.add('hurry'); return; }
+      S.raf = requestAnimationFrame(step);
+    };
+    S.raf = requestAnimationFrame(step);
+  }
+
+  function start() { S.i = 0; S.ans = []; show('q'); renderQ(); }
+
+  function pick(k) {
+    if (S.picked) return;
+    S.picked = true;
+    cancelAnimationFrame(S.raf);
+    var ms = Math.round(performance.now() - S.t0);
+    S.ans = S.ans.slice(0, S.i);
+    S.ans[S.i] = { k: k, ms: ms };
+    opts.classList.add('picking', k === 'a' ? 'pa' : 'pb');
+    try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) {}
+    clearTimeout(S.to);
+    S.to = setTimeout(function () {
+      if (S.i + 1 < Q.length) { S.i += 1; renderQ(); }
+      else showLoading();
+    }, 720);
+  }
+
+  /* ---------- 결과 직전 두구두구 ---------- */
+  function showLoading() {
+    var li = $('steps').children;
+    Array.prototype.forEach.call(li, function (el) { el.className = ''; });
+    show('load');
+    var at = function (ms, fn) { S.lt.push(setTimeout(fn, ms)); };
+    at(0, function () { li[0].className = 'on'; });
+    at(650, function () { li[0].className = 'on done'; li[1].className = 'on'; });
+    at(1300, function () { li[1].className = 'on done'; li[2].className = 'on'; });
+    at(1950, function () { li[2].className = 'on done'; });
+    at(2350, showResult);
+  }
+
+  $('optA').addEventListener('click', function () { pick('a'); });
+  $('optB').addEventListener('click', function () { pick('b'); });
+  $('back').addEventListener('click', function () {
+    if (S.picked) return;
+    if (S.i > 0) { S.i -= 1; S.ans = S.ans.slice(0, S.i); renderQ(); }
+    else show('intro');
+  });
+  document.querySelectorAll('[data-start]').forEach(function (b) { b.addEventListener('click', start); });
+
+  /* ---------- 점수 계산: 빨리 고를수록 가중치 ↑ ---------- */
+  function calc(ans) {
+    var s = AX.map(function () { return [0, 0]; });
+    var axFast = AX.map(function () { return null; });
+    var tot = 0, n = 0, fast = null;
+    ans.forEach(function (x, i) {
+      if (!x) return;
+      var ax = Q[i].ax, k = x.k === 'a' ? 0 : 1;
+      var w = 1 + Math.max(0, Math.min(1, (3000 - x.ms) / 2500)) * 0.6;   /* 0.5초 이내 1.6배 ~ 3초 이상 1배 */
+      s[ax][k] += w;
+      if (!axFast[ax] || x.ms < axFast[ax].ms) axFast[ax] = { ms: x.ms, k: k };
+      tot += x.ms; n += 1;
+      if (!fast || x.ms < fast.ms) fast = { ms: x.ms, i: i, k: x.k };
+    });
+    /* 축마다 두 답이 갈리면, 더 빨리(직감으로) 고른 쪽이 이긴다 */
+    var side = s.map(function (v, j) { return v[0] > v[1] ? 0 : v[1] > v[0] ? 1 : (axFast[j] ? axFast[j].k : 0); });
+    /* 왼쪽(A) 쪽 비율: 둘 다 같은 쪽이면 78~95%, 갈리면 50% 근처 */
+    var pct = s.map(function (v, j) {
+      var p = Math.round(50 + 45 * (v[0] - v[1]) / 3.2);
+      if (p === 50) p = side[j] ? 49 : 51;
+      return p;
+    });
+    var win = pct.map(function (p, j) { return side[j] ? 100 - p : p; });
+    var order = [0, 1, 2, 3].sort(function (a, b) { return win[b] - win[a]; });
+    var ni = side[0] * 2 + side[1], mi = side[2] * 2 + side[3];
+    var noun = NOUN[ni], mod = MOD[mi];
+    var rni = (1 - side[0]) * 2 + (1 - side[1]), rmi = (1 - side[2]) * 2 + (1 - side[3]);
+    var avg = n ? tot / n : 0;
+    var fq = fast ? Q[fast.i] : Q[0];
+    return {
+      noun: noun, mod: mod,
+      typeName: mod.m + ' ' + noun.n + '형',
+      typeNo: String(ni * 4 + mi + 1).padStart(2, '0'),
+      pct: pct, side: side, win: win, order: order,
+      rev: { noun: NOUN[rni], name: MOD[rmi].m + ' ' + NOUN[rni].n + '형' },
+      tip: AX[order[0]].tip[side[order[0]]],
+      avgSec: (avg / 1000).toFixed(1),
+      speedType: avg < 1800 ? '직감파' : avg < 3200 ? '균형파' : '신중파',
+      speedDesc: avg < 1800 ? '보자마자 끌리는 쪽이 분명한 편이에요. 내 취향에 확신이 있어요.'
+        : avg < 3200 ? '끌림과 생각을 같이 쓰는 편이에요. 한 번 더 따져보고 골라요.'
+        : '끌림보다 확신이 먼저인 편이에요. 쉽게 마음을 정하지 않아요.',
+      fastQ: fq.t,
+      fastPick: fast ? (fast.k === 'a' ? fq.a0 : fq.b0) : '',
+      fastSec: fast ? (fast.ms / 1000).toFixed(1) : '0.0'
+    };
+  }
+
+  function showResult() {
+    var r = calc(S.ans);
+    S.r = r;
+    $('card').style.background = r.noun.c;
+    $('typeNo').textContent = 'TYPE ' + r.typeNo + ' / 16';
+    $('icon').innerHTML = r.noun.svg;
+    $('tMod').textContent = r.mod.m;
+    $('tNoun').textContent = r.noun.n + '형';
+    $('tagline').textContent = r.mod.d + ' 사람';
+    $('desc').textContent = r.noun.d;
+    $('tags').innerHTML = r.side.map(function (sd, j) { return '<span>#' + AX[j].p[sd].replace(/\s/g, '') + '</span>'; }).join('');
+    $('moments').innerHTML = r.order.map(function (j, n) {
+      return '<li><b style="background:' + AX[j].c + '">' + (n + 1) + '</b><span>' + AX[j].mo[r.side[j]] + '</span></li>';
+    }).join('');
+    $('bars').innerHTML = AX.map(function (a, j) {
+      var sd = r.side[j], p = r.pct[j], w = r.win[j];
+      var lv = level(w);
+      return '<div class="bar"><div class="bar-h"><small>' + a.name + '<em>' + lv + '</em></small><b>' + a.p[sd] + ' ' + w + '%</b></div>' +
+        '<div class="track"><span class="fill" style="width:' + p + '%;background:' + a.c + '"></span></div>' +
+        '<div class="poles"><span class="' + (sd ? '' : 'on') + '">' + a.p[0] + '</span><span class="' + (sd ? 'on' : '') + '">' + a.p[1] + '</span></div></div>';
+    }).join('');
+    $('tip').textContent = r.tip;
+    $('revIcon').innerHTML = r.rev.noun.svg;
+    $('revIcon').style.background = r.rev.noun.c;
+    $('revName').textContent = r.rev.name;
+    $('revDesc').textContent = '나와 정반대 결이라, 내가 안 가진 걸 가진 사람이에요. ' + r.rev.noun.d.split('. ')[0] + '.';
+    $('sticky').classList.remove('off');
+    $('avgSec').textContent = r.avgSec;
+    $('speedType').textContent = r.speedType;
+    $('speedDesc').textContent = r.speedDesc;
+    $('fastLab').textContent = '제일 빨리 고른 질문 · ' + r.fastSec + '초';
+    $('fastTxt').textContent = r.fastQ + ' → ' + r.fastPick;
+    $('lockType').textContent = '‘' + r.typeName + '’과 오래 가는 대화법';
+    $('formMsg').style.display = 'none';
+    show('result');
+  }
+
+  /* ---------- 신청 폼 ---------- */
+  var form = $('form');
+  ['nm', 'ct'].forEach(function (id) { form[id].addEventListener('input', function () { $('f-' + id).classList.remove('bad'); }); });
+  form.ag.addEventListener('change', function () { $('f-ag').classList.remove('bad'); });
+
+  /* 전화번호: 숫자만 받아서 010-1234-5678 모양으로 자동 정리 */
+  function fmtPhone(v) {
+    var d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function okPhone(v) { return /^(010\d{8}|01[16789]\d{7,8})$/.test(v.replace(/\D/g, '')); }
+  form.ct.addEventListener('input', function () { form.ct.value = fmtPhone(form.ct.value); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nm = form.nm.value.trim(), ct = fmtPhone(form.ct.value), ag = form.ag.checked;
+    var phoneOk = okPhone(ct);
+    $('f-nm').classList.toggle('bad', !nm);
+    $('f-ct').classList.toggle('bad', !phoneOk);
+    $('f-ag').classList.toggle('bad', !ag);
+    if (!nm || !phoneOk || !ag) {
+      var bad = form.querySelector('.bad');
+      if (bad) bad.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var btn = $('submitBtn'), msg = $('formMsg');
+    msg.style.display = 'none';
+    var r = S.r || calc(S.ans);
+    var e = enn(S.ans);
+    var low = e[8].pct;
+    var brake = e.filter(function (x) { return x.pct === low; }).slice(-2);
+    /* 키 이름 = 시트 1행 제목. 시트에 없는 키는 무시되고, 시트에만 있는 칸은 비워져요 */
+    var f = {
+      '구분': '이상형',
+      '이름': nm,
+      '연락처': ct,
+      '이상형 타입': r.typeName,
+      '타입 번호': r.typeNo,
+      '평균 결정 속도(초)': Number(r.avgSec),
+      '성향 1순위': enName(e[0].t) + ' (' + e[0].pct + '%)',
+      '성향 2순위': enName(e[1].t) + ' (' + e[1].pct + '%)',
+      '성향 3순위': enName(e[2].t) + ' (' + e[2].pct + '%)',
+      '성향 최저(브레이크 후보)': brake.map(function (x) { return enName(x.t); }).join(' · ') + ' (' + low + '%)',
+      '성향 9유형 점수': e.map(function (x) { return x.t + '번 ' + x.pct + '%'; }).join(' · ')
+    };
+    S.ans.forEach(function (x, i) {
+      var q = Q[i], label = x.k === 'a' ? q.a0 : q.b0;
+      f[QH[i]] = label + ' (' + (x.ms / 1000).toFixed(1) + '초) → ' + enTags(EM[i][x.k === 'a' ? 0 : 1]);
+    });
+    AX.forEach(function (a, j) {
+      f['이상형 ' + a.name + ' 축'] = a.p[r.side[j]] + ' ' + r.win[j] + '% (' + level(r.win[j]) + ')';
+    });
+    var body = { fields: f, at: new Date().toISOString() };
+    var finish = function () {
+      $('doneName').textContent = nm;
+      $('doneType').textContent = r.typeName;
+      $('doneNo').textContent = 'TYPE ' + r.typeNo + ' / 16';
+      form.reset();
+      confetti();
+      show('done');
+    };
+    if (!window.DAJEONG_ENDPOINT) { finish(); return; }
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    /* no-cors: 브라우저가 응답을 못 읽어도 요청 자체는 반드시 Apps Script까지 가요.
+       (파일을 더블클릭해서 연 경우, 카톡·인스타 앱 안 브라우저에서도 전송되게) */
+    fetch(window.DAJEONG_ENDPOINT, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(body) })
+    .then(function () {
+      finish();
+    }).catch(function () {
+      msg.textContent = '전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+      msg.style.display = 'block';
+    }).then(function () {
+      btn.disabled = false; btn.textContent = '리포트 무료로 받기';
+    });
+  });
+
+  /* ---------- 결과 화면 하단 고정 버튼: 신청 칸이 보이거나 지나가면 숨김 ---------- */
+  var sticky = $('sticky'), lockBox = $('lockBox');
+  $('toForm').addEventListener('click', function () { lockBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (en) { sticky.classList.toggle('off', en.isIntersecting || en.boundingClientRect.top < 0); });
+    }, { threshold: 0.15 }).observe(lockBox);
+  } else {
+    sticky.classList.add('off');
+  }
+
+  /* ---------- 완료 화면 ---------- */
+  var conf = $('conf');
+  function confetti() {
+    if (conf.childElementCount) return;
+    var cc = ['#FFD60A', '#5C8BFF', '#B8F03A', '#FFFFFF', '#A98BFF', '#3FE0B5', '#FF8A3D'];
+    var html = '';
+    for (var j = 0; j < 16; j++) {
+      var w = 10 + (j % 3) * 4, h = j % 2 ? w : 22;
+      html += '<i style="left:' + ((j * 61 + 7) % 96) + '%;width:' + w + 'px;height:' + h + 'px;background:' + cc[j % cc.length] +
+        ';border-radius:' + (j % 4 === 0 ? '50%' : '3px') + ';animation-duration:' + (3 + (j % 5) * 0.6) + 's;animation-delay:' + (((j * 37) % 25) / 10) + 's"></i>';
+    }
+    conf.innerHTML = html;
+  }
+  $('toResult').addEventListener('click', function () { show('result'); });
+  $('toIntro').addEventListener('click', function () { show('intro'); });
+
+  /* ---------- 공유 ---------- */
+  var toastEl = $('toast'), toastT = 0;
+  function toast(t) {
+    toastEl.textContent = t; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+  function share() {
+    var url = location.href.split('#')[0];
+    var text = S.r ? '나는 ‘' + S.r.typeName + '’에게 끌린대. 너는 어떤 타입이야?' : '둘 중 하나만 골라봐. 내 이상형 타입이 나와!';
+    if (navigator.share) {
+      navigator.share({ title: 'TYPI 타이피 — 이상형 밸런스 게임', text: text, url: url }).catch(function () {});
+      return;
+    }
+    var copied = function () { toast('링크를 복사했어요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied, function () { toast(url); });
+    else toast(url);
+  }
+  document.querySelectorAll('[data-share]').forEach(function (b) { b.addEventListener('click', share); });
+
+  /* ---------- 안내 팝업 ---------- */
+  var info = $('info');
+  $('infoBtn').addEventListener('click', function () {
+    if (typeof info.showModal === 'function') info.showModal(); else info.setAttribute('open', '');
+  });
+  $('infoClose').addEventListener('click', function () {
+    if (typeof info.close === 'function') info.close(); else info.removeAttribute('open');
+  });
+  info.addEventListener('click', function (e) { if (e.target === info && info.close) info.close(); });
+})();
+</script>
+</body>
+</html>
